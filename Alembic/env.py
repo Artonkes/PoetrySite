@@ -1,16 +1,14 @@
 from logging.config import fileConfig
 
-from sqlalchemy import engine_from_config
-from sqlalchemy import pool
-
 from alembic import context
+from sqlalchemy import engine_from_config, pool
+
+from app.config_db import URL_DATABASE
+from app.database import Base
+from app.models import PoetryModel, UsersModel
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
-from app.DataBase.database import Base
-from app.DataBase.config_db import URL_DATABASE
-from app.Models.models import UsersModel, PoetryModel
-
 config = context.config
 
 sync_url = URL_DATABASE.replace("+asyncpg", "+psycopg")

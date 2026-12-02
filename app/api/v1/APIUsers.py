@@ -1,10 +1,17 @@
 from fastapi import APIRouter, Depends
-from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
-from app.Schemas.UsersSchema import UsersRegistration, UsersUpdata
-from app.DataBase.database import SessionDepend
-from app.Servises.users_servises import create, get_by_id, get_all_id, delete, update, authorization
-from app.Servises.auth_servises import get_current_user_for_token
+from app.database import SessionDepend
+from app.schemas.user_schemes import UsersRegistration, UsersUpdata
+from app.services.auth_servises import get_current_user_for_token
+from app.services.users_servises import (
+    authorization,
+    create,
+    delete,
+    get_all_id,
+    get_by_id,
+    update,
+)
 
 router = APIRouter(
     prefix="/api/users/v1",

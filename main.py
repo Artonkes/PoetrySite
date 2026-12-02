@@ -1,7 +1,8 @@
-from fastapi import FastAPI
 import uvicorn
-from app.api.v1.APIUsers import router as UsersRouter
+from fastapi import FastAPI
+
 from app.api.v1.APIPoetry import router as PoetryRouter
+from app.api.v1.APIUsers import router as UsersRouter
 
 app = FastAPI()
 
