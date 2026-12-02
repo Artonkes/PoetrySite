@@ -1,9 +1,10 @@
-from dotenv import load_dotenv
-from pathlib import Path
 import os
+from pathlib import Path
+
+from dotenv import load_dotenv
 
 current_dir = Path(__file__).parent
-project_root = current_dir.parents[1]
+project_root = current_dir.parent
 
 dotenv_path = project_root / ".env"
 

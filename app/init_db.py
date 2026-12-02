@@ -1,13 +1,12 @@
+import asyncio
 import sys
 from pathlib import Path
 
-project_root = Path(__file__).parent.parent.parent
+project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
-from app.DataBase.database import Base, engine
-from app.Models.models import UsersModel, PoetryModel
-
-import asyncio
+from app.database import Base, engine
+from app.models import PoetryModel, UsersModel
 
 
 async def init_db():

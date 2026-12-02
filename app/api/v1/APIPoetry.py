@@ -1,9 +1,14 @@
 from fastapi import APIRouter
 
-from app.Schemas.PoetrySchema import PoetrySchema, PoetryUpdate
-from app.DataBase.database import SessionDepend
-
-from app.Servises.poetry_servises import get_by_id, get_all_id, create, delete, update
+from app.database import SessionDepend
+from app.schemas.poetry_schemes import PoetrySchema, PoetryUpdate
+from app.services.poetry_servises import (
+    create,
+    delete,
+    get_all_id,
+    get_by_id,
+    update,
+)
 
 router = APIRouter(prefix="/api/poetry/v1", tags=["Poetry"])
 

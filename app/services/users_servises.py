@@ -1,11 +1,14 @@
-from app.Models.models import UsersModel
-from app.DataBase.crud import CRUDBase
-
-from app.Servises.auth_servises import veryfication_password, get_password_hash, create_access_token
-
+from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from fastapi import HTTPException
+
+from app.crud import CRUDBase
+from app.models.users import UsersModel
+from app.services.auth_servises import (
+    create_access_token,
+    get_password_hash,
+    veryfication_password,
+)
 
 user = CRUDBase(model=UsersModel)
 

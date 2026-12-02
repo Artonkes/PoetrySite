@@ -1,5 +1,5 @@
-from app.Models.models import PoetryModel
-from app.DataBase.crud import CRUDBase
+from app.crud import CRUDBase
+from app.models.poetry import PoetryModel
 
 poetry = CRUDBase(model=PoetryModel)
 

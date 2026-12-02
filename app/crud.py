@@ -1,8 +1,9 @@
 # crud/base.py
-from typing import TypeVar, Generic, Type, List
-from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+from typing import Generic, List, Type, TypeVar
+
 from fastapi import HTTPException
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 ModelType = TypeVar("ModelType")
 
