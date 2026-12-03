@@ -5,7 +5,7 @@ from jwt import PyJWTError, decode, encode
 from pwdlib import PasswordHash
 from pwdlib.hashers.argon2 import Argon2Hasher
 
-from app.services.config import algoritm, key_expire_minutes, secret_key
+from app.config import ALGORITM, KEY_EXPIRE_MINUTES, SECRET_KEY
 
 password_hasher = PasswordHash(
     hashers=[
@@ -25,15 +25,15 @@ def get_password_hash(password: str) -> str:
 def create_access_token(data: dict, expires_delt: timedelta | None = None) -> str:
     to_encode = data.copy()
     expire = datetime.now(timezone.utc) + (
-        expires_delt or timedelta(minutes=key_expire_minutes)
+        expires_delt or timedelta(minutes=KEY_EXPIRE_MINUTES)
     )
     to_encode.update({"exp": expire})
-    return encode(to_encode, secret_key, algorithm=algoritm)
+    return encode(to_encode, SECRET_KEY, algorithm=ALGORITM)
 
 
 def veryfication_access_toke(token: str) -> dict:
     try:
-        payload = decode(token, secret_key, algorithms=[algoritm])
+        payload = decode(token, SECRET_KEY, algorithms=[ALGORITM])
         return payload
     except PyJWTError:
         raise HTTPException(

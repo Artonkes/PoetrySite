@@ -23,7 +23,7 @@ async def get_by_id(session, id):
 
 async def create(session, schema):
     try:
-        hash_password = get_password_hash(schema.password)
+        hash_password = get_password_hash(schema.password.get_secret_value())
 
         user_data = {
             "name": schema.name,
@@ -45,7 +45,7 @@ async def authorization(session, schema):
     if user_data is None:
         raise HTTPException(status_code=401, detail="User is not found")
 
-    if not veryfication_password(schema.password, user_data.password):
+    if not veryfication_password(schema.password.get_secret_value(), user_data.password):
         raise HTTPException(status_code=401, detail="Invilid password")
 
     access_token = create_access_token(data={"sub": user_data.name})
