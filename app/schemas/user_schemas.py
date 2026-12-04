@@ -43,7 +43,6 @@ class UserCreate(UserBaseSchema):
 
 class UserUpdate(BaseModel):
     name: Username | None = None
-    roule: bool | None = None
 
 
 class UserRead(BaseModel):
@@ -51,7 +50,6 @@ class UserRead(BaseModel):
     
     id: int
     name: str
-    roule: bool
 
 #Schema to token for user
 class Token(BaseModel):
