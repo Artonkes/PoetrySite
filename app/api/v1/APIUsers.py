@@ -2,8 +2,8 @@ from fastapi import APIRouter, Depends, status, HTTPException
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from app.database import SessionDepend
-from app.schemas import UserCreate, UserRead, UserUpdate
-from app.services.auth_servises import get_current_user_for_token
+from app.schemas import TokenSchema, UserCreate, UserRead, UserUpdate
+from app.services.auth_servises import get_current_user
 from app.services.users_servises import (
     authorization,
     create,
@@ -21,29 +21,24 @@ router = APIRouter(
 security = HTTPBearer()
 
 
-async def get_current_user(credentails: HTTPAuthorizationCredentials = Depends(security)) -> str:
-    token = credentails.credentials
-    return get_current_user_for_token(token)
-
-
 @router.post("/registration/", status_code=status.HTTP_201_CREATED, response_model=UserRead, summary="Create user")
 async def registration(user: UserCreate, session: SessionDepend):
     return await create(session=session, schema=user)
 
 
-@router.post("/authorization", status_code=status.HTTP_200_OK)
+@router.post("/authorization", status_code=status.HTTP_200_OK, response_model=TokenSchema)
 async def authorization_user(user: UserCreate, session: SessionDepend):
     return await authorization(session=session, schema=user)
 
 
-@router.get("/me/")
-async def get_me(current_user: str = Depends(get_current_user)):
-    return {"username": current_user}
+@router.get("/me/", response_model=UserRead)
+async def get_me(current_user=Depends(get_current_user)):
+    return current_user
 
 
-@router.get("/profile/")
-async def get_profile(session: SessionDepend, current_user: str = Depends(get_current_user)):
-    return {"username": current_user}
+@router.get("/profile/", response_model=UserRead)
+async def get_profile(session: SessionDepend, current_user=Depends(get_current_user)):
+    return current_user
 
 
 @router.put("/update/{user_id}/", status_code=status.HTTP_200_OK, response_model=UserRead, summary="Update user")

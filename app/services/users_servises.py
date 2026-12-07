@@ -1,7 +1,8 @@
-from fastapi import HTTPException
+from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
+from app.schemas import TokenSchema
 from app.crud import CRUDBase
 from app.models.users import UsersModel
 from app.services.auth_servises import (
@@ -36,26 +37,26 @@ async def create(session, schema):
         raise HTTPException(status_code=400, detail="User is found")
 
 
-async def authorization(session, schema):
+async def authorization(session, schema) -> TokenSchema:
     query = await session.execute(
         select(UsersModel).where(UsersModel.name == schema.name)
     )
     user_data = query.scalar_one_or_none()
 
     if user_data is None:
-        raise HTTPException(status_code=401, detail="User is not found")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="User is not found")
 
     if not veryfication_password(schema.password.get_secret_value(), user_data.password):
-        raise HTTPException(status_code=401, detail="Invilid password")
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invilid password")
 
-    access_token = create_access_token(data={"sub": user_data.name})
+    access_token = create_access_token(data={"sub": str(user_data.id)})
 
-    return {
-        "access_token": access_token,
-        "token_type": "bearer",
-        "user_id": user_data.id,
-        "name": user_data.name,
-    }
+    return TokenSchema(
+        access_token=access_token,
+        user_id=user_data.id,
+        name=user_data.name,
+    )
+    
 
 async def update(session, id, obj):
     try:
