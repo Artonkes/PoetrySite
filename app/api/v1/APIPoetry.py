@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
 from app.database import SessionDepend
-from app.schemas.poetry_schemes import PoetrySchema, PoetryUpdate
+from app.schemas.poetry_schemas import PoetrySchema, PoetryUpdate
 from app.services.poetry_servises import (
     create,
     delete,
@@ -10,14 +10,25 @@ from app.services.poetry_servises import (
     update,
 )
 
+from app.services.auth_servises import CurrentUser
+
+
 router = APIRouter(prefix="/api/poetry/v1", tags=["Poetry"])
 
 
 #crud funtions
+@router.post("/create", include_in_schema=False)
 @router.post("/create/")
-async def create_poetry(poetry: PoetrySchema, session: SessionDepend):
-    new_poetry = await create(session=session, schema=poetry.model_dump())
-    return {"detail": new_poetry}
+async def create_poetry(poetry_data: PoetrySchema, session: SessionDepend, current_user: CurrentUser):
+    new_poetry = {
+        "name": poetry_data.name,
+        "text": poetry_data.text,
+        "gence": poetry_data.gence,
+        "author_id": current_user.id,
+    }
+
+    poetry = await create(session=session, schema=new_poetry)
+    return {"detail": poetry}
 
 
 @router.get("/get/{poetry_id}/")

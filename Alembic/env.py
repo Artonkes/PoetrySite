@@ -3,7 +3,7 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool
 
-from app.config_db import URL_DATABASE
+from app.config import URL_DATABASE
 from app.database import Base
 from app.models import PoetryModel, UsersModel
 

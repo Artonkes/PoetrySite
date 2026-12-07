@@ -1,5 +1,6 @@
-from typing import Annotated
 import re
+from typing import Annotated
+
 from pydantic import (
     BaseModel,
     ConfigDict,
@@ -52,10 +53,8 @@ class UserRead(BaseModel):
     name: str
 
 #Schema to token for user
-class Token(BaseModel):
+class TokenSchema(BaseModel):
     access_token: str
-    token_type: str
-
-
-class TokenDate(BaseModel):
-    username: str | None = None
+    token_type: str = "bearer"
+    user_id: int
+    name: str

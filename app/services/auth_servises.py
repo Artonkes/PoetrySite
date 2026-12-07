@@ -48,12 +48,7 @@ def create_access_token(data: dict[str, Any], expires_delta: timedelta | None = 
 
 def veryfication_access_toke(token: str) -> dict:
     try:
-        return jwt.decode(
-            token,
-            SECRET_KEY,
-            algorithms=[ALGORITHM],
-            options={"verify_sub": False},
-        )
+        return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
     except ExpiredSignatureError:
         raise _CREDENTIALS_EXC
     except InvalidTokenError:

@@ -8,12 +8,15 @@ from app.database import Base
 
 
 class PoetryModel(Base):
-    __tablename__ = "Poetry"
+    __tablename__ = "poetry"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     name: Mapped[str] = mapped_column(String)
     text: Mapped[str] = mapped_column(Text)
-    author_id: Mapped[int] = mapped_column(ForeignKey("Users.id"), nullable=False)
-    author = relationship("UsersModel", back_populates="poetry")
+    gence: Mapped[str] = mapped_column(String, nullable=False)
     create_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=func.now())
     update_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), onupdate=func.now(), default=func.now())
+
+    author_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    author: Mapped["UsersModel"] = relationship("UsersModel", back_populates="poetry")
+    

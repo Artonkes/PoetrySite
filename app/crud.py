@@ -1,19 +1,16 @@
-# crud/base.py
-from typing import Generic, List, Type, TypeVar
+from typing import Generic, Type, TypeVar
 
-from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 ModelType = TypeVar("ModelType")
-
 
 class CRUDBase(Generic[ModelType]):
     def __init__(self, model: Type[ModelType]):
         self.model = model
 
 
-    async def get_all(self, session: AsyncSession) -> List[ModelType]:
+    async def get_all(self, session: AsyncSession) -> list[ModelType]:
         result = await session.execute(
             select(self.model)
         )
@@ -37,10 +34,7 @@ class CRUDBase(Generic[ModelType]):
         )
 
         obj = result.scalar_one_or_none()
-        if obj is None:
-            raise HTTPException(
-                status_code=404, detail=f"{self.model.__name__} not found"
-            )
+        
         return obj
 
 
@@ -54,9 +48,14 @@ class CRUDBase(Generic[ModelType]):
 
 
     async def update(self, session: AsyncSession, id: int, obj_in: dict) -> ModelType:
+        ALLOWED_FIELD = {"name", "password"}
+
         obj = await self.get_by_id(session, id)
+        if obj is None:
+            return None
         for field, value in obj_in.items():
-            setattr(obj, field, value)
+            if field in ALLOWED_FIELD:
+                setattr(obj, field, value)
         await session.commit()
         await session.refresh(obj)
         return obj

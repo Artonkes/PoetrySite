@@ -15,7 +15,7 @@ else:
 
 # JWT and HASH PASSWORD
 SECRET_KEY = os.getenv("SECRET_KEY")
-ALGORITM = os.getenv("ALGORITHM") or os.getenv("ALGORITM")
+ALGORITHM = os.getenv("ALGORITHM") or os.getenv("ALGORITM")
 KEY_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES") or 15)
 
 # print(f"secret key: {SECRET_KEY} \nalgoritm: {ALGORITM}\n key_minutes: {KEY_EXPIRE_MINUTES}")
