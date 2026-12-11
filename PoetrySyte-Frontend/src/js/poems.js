@@ -11,12 +11,17 @@ const searchInput = document.querySelector('.header__search-input');
 let currentPoems = [];
 
 function renderCard(poem) {
+  const score = Number(poem.rating_score ?? 0);
+  const userRating = Number(poem.user_rating ?? 0);
+  const upActive = userRating === 1;
+  const downActive = userRating === -1;
+
   return `
-    <article class="poem-card" data-id="${poem.id}">
+    <article class="poem-card" data-id="${poem.id}" data-user-rating="${userRating}">
       <div class="poem-card__votes">
-        <button class="poem-card__vote-btn poem-card__vote-btn--up" type="button" aria-label="Голос вверх" disabled>▲</button>
-        <span class="poem-card__vote-count">0</span>
-        <button class="poem-card__vote-btn poem-card__vote-btn--down" type="button" aria-label="Голос вниз" disabled>▼</button>
+        <button class="poem-card__vote-btn poem-card__vote-btn--up ${upActive ? 'is-active' : ''}" type="button" aria-label="Голос вверх" aria-pressed="${upActive}" data-vote="1">▲</button>
+        <span class="poem-card__vote-count">${score}</span>
+        <button class="poem-card__vote-btn poem-card__vote-btn--down ${downActive ? 'is-active' : ''}" type="button" aria-label="Голос вниз" aria-pressed="${downActive}" data-vote="-1">▼</button>
       </div>
 
       <div class="poem-card__body">
@@ -62,7 +67,7 @@ function renderWithSort() {
 async function loadFeed() {
   try {
     showMessage(feedMessage, 'Загрузка...', 'ok');
-    const poems = await apiFetch('/api/poetry/v1/feed_poetry/', { auth: false });
+    const poems = await apiFetch('/api/poetry/v1/feed_poetry/');
     currentPoems = Array.isArray(poems) ? poems : [];
     renderWithSort();
   } catch (error) {
@@ -70,22 +75,70 @@ async function loadFeed() {
   }
 }
 
+function updateCardRating(card, rating) {
+  if (!card) return;
+
+  const score = Number(rating.score ?? 0);
+  const userRating = Number(rating.user_rating ?? 0);
+
+  card.dataset.userRating = String(userRating);
+
+  const count = card.querySelector('.poem-card__vote-count');
+  if (count) count.textContent = String(score);
+
+  card.querySelectorAll('[data-vote]').forEach((button) => {
+    const active = Number(button.dataset.vote) === userRating;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+}
+
+async function handleVoteClick(event) {
+  const button = event.target.closest('[data-vote]');
+  if (!button || !feedList?.contains(button)) return;
+
+  const card = button.closest('.poem-card');
+  if (!card) return;
+
+  const poemId = Number(card.dataset.id);
+  const value = Number(button.dataset.vote);
+  const currentRating = Number(card.dataset.userRating ?? 0);
+
+  if (!getToken()) {
+    showMessage(feedMessage, 'Войдите в аккаунт, чтобы оценивать стихи');
+    return;
+  }
+
+  button.disabled = true;
+
+  try {
+    const result = value === currentRating
+      ? await apiFetch(`/api/poetry/v1/rate/${poemId}/`, { method: 'DELETE' })
+      : await apiFetch(`/api/poetry/v1/rate/${poemId}/`, { method: 'POST', body: { value } });
+
+    updateCardRating(card, result);
+
+    const poem = currentPoems.find((item) => item.id === poemId);
+    if (poem) {
+      poem.rating_score = result.score;
+      poem.rating_count = result.count;
+      poem.user_rating = result.user_rating;
+    }
+
+    showMessage(feedMessage, '');
+  } catch (error) {
+    showMessage(feedMessage, error.message);
+  } finally {
+    button.disabled = false;
+  }
+}
+
 async function loadDetail(poetryId) {
   try {
     showMessage(feedMessage, 'Загрузка...', 'ok');
-    const poem = await apiFetch(`/api/poetry/v1/get/${poetryId}/`, { auth: false });
+    const poem = await apiFetch(`/api/poetry/v1/get/${poetryId}/`);
 
-    // get/{id} не возвращает имя автора — добираем из ленты
-    let authorName = `id ${poem.author_id}`;
-    try {
-      const feed = await apiFetch('/api/poetry/v1/feed_poetry/', { auth: false });
-      const match = (Array.isArray(feed) ? feed : []).find((item) => item.id === poem.id);
-      if (match) authorName = match.author_name;
-    } catch {
-      // игнорируем — имя автора не критично
-    }
-
-    currentPoems = [{ ...poem, author_name: authorName }];
+    currentPoems = [{ ...poem, author_name: poem.author_name || `id ${poem.author_id}` }];
     renderPoems(currentPoems);
   } catch (error) {
     showMessage(feedMessage, error.message);
@@ -95,7 +148,7 @@ async function loadDetail(poetryId) {
 async function searchPoems(query) {
   try {
     showMessage(feedMessage, 'Поиск...', 'ok');
-    const poems = await apiFetch(`/api/poetry/v1/search_poetry/${encodeURIComponent(query)}`, { auth: false });
+    const poems = await apiFetch(`/api/poetry/v1/search_poetry/${encodeURIComponent(query)}`);
     currentPoems = Array.isArray(poems) ? poems : [];
     renderWithSort();
   } catch (error) {
@@ -105,6 +158,8 @@ async function searchPoems(query) {
 
 function initFeedPage() {
   if (!feedList) return;
+
+  feedList.addEventListener('click', handleVoteClick);
 
   const params = new URLSearchParams(window.location.search);
   const poetryId = params.get('id');
