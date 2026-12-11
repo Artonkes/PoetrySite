@@ -21,3 +21,6 @@ class UsersModel(Base):
         back_populates="author",
         cascade="all, delete-orphan",
     )
+
+    def __str__(self) -> str:
+        return self.name

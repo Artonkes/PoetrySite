@@ -2,10 +2,13 @@ import uvicorn
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.admin import create_admin
 from app.api.v1.APIPoetry import router as PoetryRouter
 from app.api.v1.APIUsers import router as UsersRouter
 
 app = FastAPI()
+
+create_admin(app)
 
 origins = [
     "http://localhost:5173",
