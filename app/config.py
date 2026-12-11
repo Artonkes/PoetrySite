@@ -30,3 +30,11 @@ DB_NAME = os.getenv("DB_NAME")
 URL_DATABASE = f"postgresql+asyncpg://{DB_USER}:{DB_PASS}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
 
 TEST_DATABASE = f"sqlite+aiosqlite:///{(project_root / 'TEST_DATABASE.db').as_posix()}"
+
+# In Docker/production set USE_POSTGRES=1, then the connection is built from DB_*.
+# Alternatively provide an explicit DATABASE_URL (takes priority).
+DATABASE_URL = os.getenv("DATABASE_URL")
+USE_POSTGRES = os.getenv("USE_POSTGRES", "").lower() in {"1", "true", "yes"}
+
+# SQL echo logs every query; keep it off in production.
+SQL_ECHO = os.getenv("SQL_ECHO", "").lower() in {"1", "true", "yes"}

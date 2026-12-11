@@ -63,17 +63,29 @@ cp .env.example .env
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
 uv sync
-uv run app/DataBase/init_db.py     # создать таблицы
+uv run python -m app.init_db       # создать таблицы (локально — SQLite)
 uv run main.py                     # запуск
 ```
 
 → http://127.0.0.1:8000/docs
+→ Админка: http://127.0.0.1:8000/admin (`admin` / `admin`)
 
 #### Через Docker
 
 ```bash
-docker compose up -d
-docker compose exec web uv run app/DataBase/init_db.py
+cp .env.example .env               # при необходимости отредактируйте
+docker compose up -d --build
 ```
 
-→ http://127.0.0.1:8000/docs
+Сайт: **http://localhost**
+Админка: **http://localhost/admin** (`admin` / `admin`)
+
+Таблицы создаются автоматически при старте контейнера `web`.
+Данные PostgreSQL хранятся в volume `postgres_data`.
+
+Остановить: `docker compose down`
+Остановить и удалить базу: `docker compose down -v`
+
+Подробная инструкция по деплою на одном домене — в
+[`DEPLOY_SINGLE_DOMAIN.md`](DEPLOY_SINGLE_DOMAIN.md).
+
