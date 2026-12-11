@@ -1,0 +1,17 @@
+{
+  "name": "poetrysyte-frontend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "sass": "sass --watch src/scss:css",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "sass": "^1.99.0",
+    "vite": "^8.0.12",
+    "vite-plugin-html-inject": "^1.1.2"
+  }
+}

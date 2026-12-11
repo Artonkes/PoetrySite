@@ -1,0 +1,14 @@
+@use '../abstracts' as *;
+
+// CSS-переменные оставлены — их удобно использовать в рантайме
+:root {
+  --text-color: #{$text-color};
+  --black: #{$black};
+  --violet: #{$violet};
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}

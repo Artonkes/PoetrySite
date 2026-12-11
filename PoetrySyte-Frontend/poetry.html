@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Стихи — лента</title>
+  <script type="module" src="/src/js/poems.js"></script>
+</head>
+<body>
+  <div id="stars"></div>
+
+  <header class="header">
+    <load src="/src/pages/header.html" />
+  </header>
+
+  <main class="feed-layout">
+    <section class="feed feed-layout__feed">
+      <div class="feed__list" id="feed-list"></div>
+
+      <p class="form-message" id="feed-message"></p>
+      <div class="feed__sentinel" id="feed-sentinel"></div>
+    </section>
+
+    <aside class="sidebar feed-layout__sidebar">
+      <div class="sidebar__item">
+        <div class="widget">
+          <h2 class="widget__title">Poetry Site</h2>
+          <p class="widget__text">
+            Публикуй стихи, голосуй и комментируй — как Reddit, только для поэзии.
+          </p>
+          <a class="widget__btn" href="create-poems.html">✦ Создать стих</a>
+        </div>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>

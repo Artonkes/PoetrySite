@@ -1,0 +1,39 @@
+@use '../abstracts' as *;
+
+input { font-family: 'Roboto', system-ui, sans-serif; }
+
+.user-data {
+  width: 100%;
+  max-width: 320px;
+  padding: 0.9rem 1.2rem;
+  background: none;
+  border: 2px solid var(--text-color);
+  border-radius: 10px;
+  color: var(--text-color);
+  font-size: 1.05rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+
+  &::placeholder { color: $placeholder; }
+
+  &:first-of-type { margin-top: -8rem; }
+}
+
+@include mobile {
+  .user-data {
+    max-width: 100%;
+    font-size: 1rem;
+
+    &:first-of-type { margin-top: 0; }
+  }
+}
+
+.form-message {
+  min-height: 1.4rem;
+  margin: 0;
+  font-size: 0.95rem;
+  text-align: center;
+
+  &--error { color: #ff8a8a; }
+  &--ok { color: #8affa1; }
+}

@@ -1,0 +1,39 @@
+@use '../abstracts' as *;
+
+body {
+  padding-top: 0;
+  margin: 0;
+  color: var(--text-color);
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-weight: 400;
+  font-size: 1.256rem;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--text-color);
+  font-weight: 800;
+}
+
+h1 {
+  font-size: 3rem;
+}
+
+.bio {
+  color: var(--text-color);
+  font-size: 2rem;
+  font-family: 'Manrope', system-ui, sans-serif;
+}
+
+@include mobile {
+  body { font-size: 1.05rem; }
+  h1 { font-size: 2.2rem; }
+  .bio { font-size: 1.4rem; }
+}
+
+@include phone {
+  body { font-size: 1rem; }
+  h1 { font-size: 1.9rem; }
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — Poetry Site</title>
+  <script type="module" src="/src/js/main.js"></script>
+  <script type="module" src="/src/js/auth.js"></script>
+</head>
+<body>
+  <div id="stars"></div>
+
+  <header class="header">
+    <load src="/src/pages/header.html" />
+  </header>
+
+  <main>
+    <form class="main-square" id="login-form">
+      <h1 class="login">Вход</h1>
+      <input class="user-data" id="login-name" type="text" placeholder="Логин" autocomplete="username">
+      <input class="user-data" id="login-password" type="password" placeholder="Пароль" autocomplete="current-password">
+      <button type="submit">Войти</button>
+      <p class="form-message" id="login-message"></p>
+      <p>Ещё нет аккаунта? <a href="registration.html">Зарегистрируйтесь</a></p>
+    </form>
+  </main>
+</body>
+</html>

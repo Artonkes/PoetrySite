@@ -1,0 +1,44 @@
+@use '../abstracts' as *;
+
+// Верхняя панель навигации
+.border {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 2rem auto;
+  padding: 0.9rem 1.8rem;
+  max-width: $container;
+  width: 90%;
+  border: 1px solid var(--text-color);
+  border-radius: 18px;
+  position: sticky;
+  top: 18px;
+  z-index: 1000;
+  background: $card-bg;
+  box-shadow: $shadow-card;
+
+  > * { flex: 0 0 auto; }
+
+  a {
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+
+    &:hover,
+    &:focus { border-color: var(--text-color); }
+
+    // активная ссылка
+    &[href$='index.html'] {
+      background: var(--violet);
+      border-color: var(--violet);
+      color: #fff;
+    }
+  }
+}
+
+.top-pannel { display: flex; }

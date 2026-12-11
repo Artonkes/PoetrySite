@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Создание стихов — Poetry Site</title>
+  <script type="module" src="/src/js/poems.js"></script>
+</head>
+<body>
+  <div id="stars"></div>
+
+  <header class="header">
+    <load src="/src/pages/header.html" />
+  </header>
+
+  <main class="create-layout">
+    <div class="create-header">
+      <h1 class="create-title">Создание стиха</h1>
+    </div>
+
+    <form class="poem-form poem-square-create" id="create-poem-form">
+      <p class="create-subtitle">Поделитесь своим творчеством с читателями</p>
+      <div class="poem-form__row">
+        <input class="poem-name" id="poem-name" type="text" placeholder="Название...">
+        <input class="poem-name" id="poem-genre" type="text" placeholder="Жанр...">
+      </div>
+      <textarea class="poem-text" id="poem-text" placeholder="Текст стихотворения..."></textarea>
+      <button type="submit">Создать</button>
+      <p class="form-message" id="create-message"></p>
+    </form>
+  </main>
+</body>
+</html>

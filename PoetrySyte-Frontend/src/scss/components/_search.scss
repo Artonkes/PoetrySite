@@ -1,0 +1,29 @@
+@use '../abstracts' as *;
+
+.search-input {
+  flex: 1;
+  min-width: 180px;
+  padding: 0.7rem 1.3rem;
+  border: 2px solid var(--text-color);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+
+  input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-color);
+    font-size: 1.05rem;
+
+    &::placeholder { color: $placeholder; }
+  }
+
+  svg {
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+}

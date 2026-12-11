@@ -1,0 +1,348 @@
+@use '../abstracts' as *;
+
+:root {
+  --card-bg: #{$card-bg};
+  --author-color: #{$author-color};
+}
+
+// ===== Лента стихов =====
+.feed-layout {
+  max-width: $container;
+  margin: 2rem auto 5rem;
+  padding-inline: 1rem;
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+
+  @include mobile { flex-direction: column; }
+}
+
+.feed-layout__feed { flex: 2; width: 100%; }
+
+.feed-layout__sidebar {
+  flex: 1;
+  min-width: 260px;
+
+  @include mobile {
+    order: 1;
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.feed__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.feed__sort {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.feed__sort-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+
+  &:hover { border-color: rgba(255, 255, 255, 0.5); }
+}
+
+.feed__sort-btn--active {
+  background: var(--violet);
+  border-color: transparent;
+  color: #fff;
+}
+
+.feed__sentinel { height: 1px; }
+
+.poem-card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 1rem 1.5rem;
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  column-gap: 1rem;
+  box-shadow: $shadow-card;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+}
+
+.poem-card__votes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding-top: 0.3rem;
+
+  @include mobile { display: none; }
+}
+
+.poem-card__vote-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-size: 1.05rem;
+  cursor: pointer;
+  padding: 0.1rem;
+  transition: color 0.2s ease;
+
+  &--up:hover { color: #7bd17b; }
+  &--down:hover { color: #ff7b7b; }
+}
+
+.poem-card__vote-count { font-weight: 500; }
+
+.poem-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.poem-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.poem-card__author { color: var(--author-color); }
+
+.poem-card__time::before {
+  content: ' • ';
+  margin-right: 0.25rem;
+}
+
+.poem-card__title {
+  margin: 0.2rem 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.poem-card__genre {
+  margin: 0 0 0.2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--author-color);
+  opacity: 0.85;
+}
+
+.poem-card__link {
+  color: #fff;
+  text-decoration: none;
+
+  &:hover { text-decoration: underline; }
+}
+
+.poem-card__text {
+  margin: 0.4rem 0 0.6rem;
+  white-space: pre-line;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.poem-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.poem-card__action-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+// ===== Боковая панель =====
+.sidebar {
+  background: var(--violet);
+  border-radius: 18px;
+  padding: 1.2rem 1.4rem;
+  box-shadow: 0 2px 10px $black;
+}
+
+.sidebar__item + .sidebar__item { margin-top: 1rem; }
+
+.widget__title {
+  margin: 0 0 0.8rem;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.widget__text {
+  font-size: 0.95rem;
+  margin-bottom: 1.2rem;
+}
+
+.widget__btn {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  background: var(--black);
+  color: var(--text-color);
+  text-decoration: none;
+  padding: 0.8rem 1rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+// ===== Создание стиха =====
+.poem-square { @include poem-card(500px); }
+
+.create-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: min(700px, calc(100% - 2rem));
+  margin: 4rem auto;
+}
+
+.create-header {
+  @include violet-card(24px, 1.25rem 2rem);
+  text-align: center;
+}
+
+.poem-square-create {
+  @include poem-card(500px);
+  width: 100%;
+  max-width: 100%;
+  min-height: 600px;
+  margin: 0;
+  align-items: stretch;
+  justify-content: flex-start;
+  text-align: left;
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+}
+
+.create-title {
+  margin: 0;
+  font-size: 2.2rem;
+  color: #fff;
+}
+
+.create-subtitle {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  opacity: 0.75;
+  text-align: left;
+}
+
+.poem-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 1rem;
+  width: 100%;
+}
+
+.poem-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+.poem-form > button[type='submit'] {
+  background: var(--violet);
+  color: #fff;
+  padding: 1rem 3rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: $shadow-card;
+  transition: filter 0.2s ease, transform 0.15s ease;
+
+  &:hover {
+    filter: brightness(1.15);
+    transform: translateY(-1px);
+  }
+}
+
+.poem-form-title,
+.poem-name { @include poem-title-input; }
+
+.poem-form-text,
+.poem-text { @include poem-textarea; }
+
+.data {
+  display: flex;
+  margin: 10px 0 20px;
+}
+
+@include mobile {
+  .feed-layout {
+    margin: 1.5rem auto 3rem;
+    gap: 1.25rem;
+    padding-inline: 0.75rem;
+  }
+
+  .poem-card__title { font-size: 1.15rem; }
+  .poem-card__text { font-size: 0.95rem; }
+  .poem-card__meta { font-size: 0.8rem; }
+
+  .create-layout {
+    width: calc(100% - 1.5rem);
+    margin: 2rem auto;
+  }
+
+  .create-header {
+    padding: 1rem 1.25rem;
+    border-radius: 20px;
+  }
+
+  .poem-square-create {
+    min-height: 0;
+    padding: 1.5rem 1.25rem;
+    border-radius: 20px;
+  }
+
+  .create-title { font-size: 1.8rem; }
+  .create-subtitle { font-size: 0.95rem; }
+
+  .poem-form__row {
+    flex-direction: column;
+  }
+
+  .poem-name { max-width: 100%; }
+
+  .poem-text {
+    min-height: 300px;
+    padding: 1rem 1.1rem;
+  }
+
+  .poem-form > button[type='submit'] {
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+  }
+}
+
+@include phone {
+  .create-layout { width: calc(100% - 1rem); }
+  .poem-square-create { padding: 1.25rem 1rem; }
+}
