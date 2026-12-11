@@ -5,7 +5,7 @@ from sqlalchemy import engine_from_config, pool
 
 from app.config import URL_DATABASE
 from app.database import Base
-from app.models import PoetryModel, UsersModel
+from app.models import PoetryModel, RatingModel, UsersModel
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

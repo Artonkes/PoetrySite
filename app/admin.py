@@ -4,7 +4,7 @@ from starlette.requests import Request
 
 from app.config import SECRET_KEY
 from app.database import engine
-from app.models import PoetryModel, UsersModel
+from app.models import PoetryModel, RatingModel, UsersModel
 from app.services.auth_servises import get_password_hash
 
 ADMIN_USERNAME = "admin"
@@ -109,6 +109,38 @@ UsersAdmin.identity = "users"
 PoetryAdmin.identity = "poetry"
 
 
+class RatingAdmin(ModelView, model=RatingModel):
+    name = "Оценка"
+    name_plural = "Оценки"
+    icon = "fa-solid fa-star"
+
+    column_list = [
+        RatingModel.id,
+        RatingModel.poetry_id,
+        RatingModel.user_id,
+        RatingModel.value,
+        RatingModel.create_at,
+    ]
+    column_sortable_list = [
+        RatingModel.id,
+        RatingModel.value,
+        RatingModel.create_at,
+    ]
+    column_default_sort = [(RatingModel.create_at, True)]
+    column_labels = {
+        RatingModel.id: "ID",
+        RatingModel.poetry_id: "Стих",
+        RatingModel.user_id: "Пользователь",
+        RatingModel.value: "Оценка",
+        RatingModel.create_at: "Создана",
+        RatingModel.update_at: "Обновлена",
+    }
+    page_size = 50
+
+
+RatingAdmin.identity = "ratings"
+
+
 def create_admin(app) -> Admin:
     admin = Admin(
         app=app,
@@ -120,4 +152,5 @@ def create_admin(app) -> Admin:
     )
     admin.add_view(UsersAdmin)
     admin.add_view(PoetryAdmin)
+    admin.add_view(RatingAdmin)
     return admin

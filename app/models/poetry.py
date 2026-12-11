@@ -19,6 +19,11 @@ class PoetryModel(Base):
 
     author_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     author: Mapped["UsersModel"] = relationship("UsersModel", back_populates="poetry")
+    ratings: Mapped[list["RatingModel"]] = relationship(
+        "RatingModel",
+        back_populates="poetry",
+        cascade="all, delete-orphan",
+    )
 
     def __str__(self) -> str:
         return self.name

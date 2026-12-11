@@ -91,7 +91,12 @@
   gap: 0.3rem;
   padding-top: 0.3rem;
 
-  @include mobile { display: none; }
+  @include mobile {
+    flex-direction: row;
+    justify-content: flex-start;
+    padding-top: 0;
+    margin-bottom: 0.35rem;
+  }
 }
 
 .poem-card__vote-btn {
@@ -101,10 +106,15 @@
   font-size: 1.05rem;
   cursor: pointer;
   padding: 0.1rem;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, opacity 0.2s ease;
+
+  &:disabled { cursor: progress; opacity: 0.6; }
 
   &--up:hover { color: #7bd17b; }
   &--down:hover { color: #ff7b7b; }
+
+  &--up.is-active { color: #7bd17b; }
+  &--down.is-active { color: #ff7b7b; }
 }
 
 .poem-card__vote-count { font-weight: 500; }

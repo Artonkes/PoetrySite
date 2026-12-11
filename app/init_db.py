@@ -7,7 +7,7 @@ project_root = Path(__file__).parent.parent
 sys.path.insert(0, str(project_root))
 
 from app.database import Base, engine
-from app.models import PoetryModel, UsersModel  # noqa: F401  (register tables)
+from app.models import PoetryModel, RatingModel, UsersModel  # noqa: F401  (register tables)
 
 
 async def init_db(drop: bool = False) -> None:

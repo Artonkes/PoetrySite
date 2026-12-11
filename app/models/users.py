@@ -21,6 +21,11 @@ class UsersModel(Base):
         back_populates="author",
         cascade="all, delete-orphan",
     )
+    ratings: Mapped[list["RatingModel"]] = relationship(
+        "RatingModel",
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )
 
     def __str__(self) -> str:
         return self.name

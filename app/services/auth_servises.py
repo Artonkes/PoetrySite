@@ -67,6 +67,7 @@ def get_current_user_for_token(token: str):
 
 
 bearer_scheme = HTTPBearer()
+bearer_scheme_optional = HTTPBearer(auto_error=False)
 
 async def get_current_user(
     token_data: Annotated[HTTPAuthorizationCredentials, Depends(bearer_scheme)],
@@ -80,3 +81,20 @@ async def get_current_user(
     return user
 
 CurrentUser = Annotated[UsersModel, Depends(get_current_user)]
+
+
+async def get_current_user_optional(
+    token_data: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme_optional)],
+    session: SessionDepend,
+) -> UsersModel | None:
+    if token_data is None:
+        return None
+
+    try:
+        user_id = get_current_user_for_token(token_data.credentials)
+    except HTTPException:
+        return None
+
+    return await session.get(UsersModel, user_id)
+
+OptionalCurrentUser = Annotated[UsersModel | None, Depends(get_current_user_optional)]
