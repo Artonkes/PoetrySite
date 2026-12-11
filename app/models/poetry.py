@@ -13,7 +13,7 @@ class PoetryModel(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     name: Mapped[str] = mapped_column(String)
     text: Mapped[str] = mapped_column(Text)
-    gence: Mapped[str] = mapped_column(String, nullable=False)
+    genre: Mapped[str] = mapped_column(String, nullable=False)
     create_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=func.now())
     update_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), onupdate=func.now(), default=func.now())
 

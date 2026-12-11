@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 class PoetrySchema(BaseModel):
     name: str = Field()
     text: str = Field()
-    gence: str = Field()
+    genre: str = Field()
 
 class PoetryUpdate(BaseModel):
     name: Optional[str] = Field(default=None)

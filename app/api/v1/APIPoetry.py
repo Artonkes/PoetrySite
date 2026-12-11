@@ -8,6 +8,8 @@ from app.services.poetry_servises import (
     get_all_id,
     get_by_id,
     update,
+    poetry_feed,
+    searches_poetry,
 )
 
 from app.services.auth_servises import CurrentUser
@@ -23,40 +25,44 @@ async def create_poetry(poetry_data: PoetrySchema, session: SessionDepend, curre
     new_poetry = {
         "name": poetry_data.name,
         "text": poetry_data.text,
-        "gence": poetry_data.gence,
+        "genre": poetry_data.genre,
         "author_id": current_user.id,
     }
 
     poetry = await create(session=session, schema=new_poetry)
-    return {"detail": poetry}
+    return poetry
 
 
 @router.get("/get/{poetry_id}/")
 async def get_poetry_by_id(poetry_id: int, session: SessionDepend):
     poetry = await get_by_id(session=session, id=poetry_id)
-    return {"detail": poetry}
+    return poetry
 
 
 @router.get("/get_all_poetry/")
 async def get_all(session: SessionDepend):
     poetry = await get_all_id(session=session)
-    return {"detail": poetry}
+    return poetry
 
 
 @router.put("/update/{poetry_id}/")
 async def update_poetry(session: SessionDepend, poetry_id: int, poetru_update: PoetryUpdate):
     poetry = await update(session=session, id=poetry_id, obj=poetru_update.model_dump())
-    return {"detail": poetry}
+    return poetry
 
 
 @router.delete("/delete/{poetry_id}/")
 async def delete_poetry(poetry_id: int, session: SessionDepend):
     await delete(session=session, id=poetry_id)
-    return {"detail": "Poetry deleted"}
-
+    return "Poetry deleted"
 
 
 #nice functions
 @router.get("/search_poetry/{poetry}")
-async def search_poetry(poetry: str):
-    pass
+async def search(poetry: str, session: SessionDepend):
+    return await searches_poetry(session=session, name_poetry=poetry)
+
+
+@router.get("/feed_poetry/")
+async def feed(session: SessionDepend):
+    return await poetry_feed(session=session)
