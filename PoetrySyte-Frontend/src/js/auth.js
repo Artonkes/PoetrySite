@@ -3,6 +3,24 @@ import { apiFetch, setAuth, showMessage } from './api.js';
 const loginForm = document.getElementById('login-form');
 const registerForm = document.getElementById('register-form');
 
+function getPasswordIssues(password) {
+  const issues = [];
+  if (password.length < 6) issues.push('минимум 6 символов');
+  if (!/[A-ZА-ЯЁ]/.test(password)) issues.push('заглавную букву');
+  if (!/[a-zа-яё]/.test(password)) issues.push('строчную букву');
+  if (!/\d/.test(password)) issues.push('цифру');
+  if (!/[^a-zA-Zа-яА-ЯёЁ0-9\s]/.test(password)) issues.push('спецсимвол');
+  return issues;
+}
+
+function showPasswordIssues(message, issues) {
+  if (!issues.length) {
+    showMessage(message, '');
+    return;
+  }
+  showMessage(message, `В пароле не хватает: ${issues.join(', ')}`);
+}
+
 if (loginForm) {
   const message = document.getElementById('login-message');
 
@@ -41,16 +59,31 @@ if (loginForm) {
 
 if (registerForm) {
   const message = document.getElementById('register-message');
+  const passwordInput = document.getElementById('register-password');
+
+  passwordInput?.addEventListener('input', () => {
+    if (!passwordInput.value) {
+      showMessage(message, '');
+      return;
+    }
+    showPasswordIssues(message, getPasswordIssues(passwordInput.value));
+  });
 
   registerForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     showMessage(message, '');
 
     const name = document.getElementById('register-name').value.trim();
-    const password = document.getElementById('register-password').value;
+    const password = passwordInput.value;
+    const issues = getPasswordIssues(password);
 
     if (!name || !password) {
       showMessage(message, 'Введите логин и пароль');
+      return;
+    }
+
+    if (issues.length) {
+      showPasswordIssues(message, issues);
       return;
     }
 

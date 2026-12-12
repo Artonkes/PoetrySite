@@ -6,15 +6,16 @@ input { font-family: 'Roboto', system-ui, sans-serif; }
   width: 100%;
   max-width: 320px;
   padding: 0.9rem 1.2rem;
-  background: none;
-  border: 2px solid var(--text-color);
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid rgba(255, 255, 255, 0.35);
   border-radius: 10px;
   color: var(--text-color);
   font-size: 1.05rem;
   outline: none;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 
   &::placeholder { color: $placeholder; }
+  &:focus { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
 
   &:first-of-type { margin-top: -8rem; }
 }
@@ -36,4 +37,13 @@ input { font-family: 'Roboto', system-ui, sans-serif; }
 
   &--error { color: #ff8a8a; }
   &--ok { color: #8affa1; }
+}
+
+.password-hint {
+  margin: -0.5rem 0 0;
+  max-width: 320px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
 }

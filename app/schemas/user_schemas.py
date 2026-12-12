@@ -23,21 +23,27 @@ class UserBaseSchema(BaseModel):
 
     
 class UserCreate(UserBaseSchema):
-    password: SecretStr = Field(min_length=6)
+    password: SecretStr = Field(min_length=1)
 
     @field_validator("password")
     @classmethod
     def validation_password(cls, value: SecretStr) -> SecretStr:
         password = value.get_secret_value()
+        errors = []
 
+        if len(password) < 6:
+            errors.append("минимум 6 символов")
         if not re.search(r"[A-ZА-ЯЁ]", password):
-            raise ValueError("Пароль должен содержать заглавную букву")
-
+            errors.append("заглавную букву")
         if not re.search(r"[a-zа-яё]", password):
-            raise ValueError("Пароль должен содержать строчную букву")
-
+            errors.append("строчную букву")
         if not re.search(r"\d", password):
-            raise ValueError("Пароль должен содержать цифру")
+            errors.append("цифру")
+        if not re.search(r"[^a-zA-Zа-яА-ЯёЁ0-9\s]", password):
+            errors.append("спецсимвол")
+
+        if errors:
+            raise ValueError("В пароле не хватает: " + ", ".join(errors))
 
         return value
 
