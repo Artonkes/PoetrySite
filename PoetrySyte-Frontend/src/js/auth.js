@@ -74,7 +74,7 @@ if (registerForm) {
     showMessage(message, '');
 
     const name = document.getElementById('register-name').value.trim();
-    const password = passwordInput.value;
+    const password = passwordInput?.value ?? '';
     const issues = getPasswordIssues(password);
 
     if (!name || !password) {
