@@ -6,34 +6,54 @@ input { font-family: 'Roboto', system-ui, sans-serif; }
   width: 100%;
   max-width: 320px;
   padding: 0.9rem 1.2rem;
-  background: none;
-  border: 2px solid var(--text-color);
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid rgba(255, 255, 255, 0.35);
   border-radius: 10px;
   color: var(--text-color);
   font-size: 1.05rem;
   outline: none;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 
   &::placeholder { color: $placeholder; }
-
-  &:first-of-type { margin-top: -8rem; }
+  &:focus { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
 }
 
 @include mobile {
   .user-data {
     max-width: 100%;
     font-size: 1rem;
-
-    &:first-of-type { margin-top: 0; }
   }
 }
 
 .form-message {
-  min-height: 1.4rem;
+  min-height: 1.2rem;
   margin: 0;
   font-size: 0.95rem;
+  line-height: 1.35;
   text-align: center;
+  overflow-wrap: anywhere;
 
   &--error { color: #ff8a8a; }
   &--ok { color: #8affa1; }
+}
+
+.password-hint {
+  margin: -0.15rem 0 0;
+  max-width: 320px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .user-data {
+    padding: 0.85rem 1rem;
+  }
+
+  .password-hint,
+  .form-message {
+    max-width: 100%;
+  }
 }

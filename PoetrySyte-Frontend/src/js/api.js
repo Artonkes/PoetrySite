@@ -34,7 +34,12 @@ export function isAuthorized() {
 function extractErrorMessage(data, status) {
   const detail = data?.detail;
   if (Array.isArray(detail)) {
-    return detail.map((item) => item.msg || JSON.stringify(item)).join('; ');
+    return detail
+      .map((item) => {
+        const msg = item.msg || JSON.stringify(item);
+        return String(msg).replace(/^Value error,\s*/i, '');
+      })
+      .join('; ');
   }
   if (typeof detail === 'string') return detail;
   if (typeof data === 'string') return data;
